@@ -23,25 +23,30 @@ body {
 }
 
 #stage {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-#status {
-    font-size: min(4.2vw, 6vh);
-    min-height: 1.4em;
-    margin-bottom: 1vh;
-    letter-spacing: .04em;
-    opacity: .85;
+    justify-content: center;
 }
 
 #sub {
+    position: absolute;
+    bottom: calc(100% + 1.4vh);
     font-size: min(5vw, 7vh);
-    min-height: 1.4em;
-    margin-bottom: 2vh;
+    line-height: 1.2;
     font-variant-numeric: tabular-nums;
     white-space: pre;
+}
+
+#status {
+    position: absolute;
+    bottom: calc(100% + 1.4vh + min(5vw, 7vh) * 1.2 + 0.8vh);
+    font-size: min(4.2vw, 6vh);
+    line-height: 1.2;
+    letter-spacing: .04em;
+    opacity: .85;
+    white-space: nowrap;
 }
 
 #nowInTimer {
