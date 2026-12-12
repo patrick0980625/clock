@@ -1,7 +1,9 @@
+const BASE = import.meta.env.BASE_URL;
+
 export const SOUNDS = {
-  bell: "/bell.mp3",
-  bell2: "/bell2.mp3",
-  preparation: "/preparation.mp3",
+  bell: `${BASE}audio/bell.mp3`,
+  bell2: `${BASE}audio/bell2.mp3`,
+  preparation: `${BASE}audio/preparation.mp3`,
 } as const;
 
 export type SoundId = keyof typeof SOUNDS;
