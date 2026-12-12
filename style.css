@@ -55,6 +55,7 @@ body {
     margin-bottom: 2vh;
     opacity: .75;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .big {
@@ -130,6 +131,7 @@ body {
     border-radius: 4px;
     padding: 3px 12px;
     cursor: pointer;
+    transition: background-color .15s, color .15s, border-color .15s, transform .08s;
 }
 
 .btn:hover {
@@ -137,14 +139,63 @@ body {
     color: #fff;
 }
 
+.btn:active {
+    transform: scale(0.98);
+}
+
 #tbtns {
     display: flex;
-    gap: 12px;
+    gap: 14px;
+    max-width: 100%;
 }
 
 #tbtns .btn {
-    font-size: 16px;
-    padding: 6px 22px;
+    align-items: center;
+    appearance: none;
+    background-color: #FCFCFD;
+    border-radius: 4px;
+    border: 0;
+    box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+    box-sizing: border-box;
+    color: #36395A;
+    cursor: pointer;
+    display: inline-flex;
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 600;
+    height: 48px;
+    justify-content: center;
+    line-height: 1;
+    width: 20em;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 20px;
+    position: relative;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow .15s, transform .15s, background-color .15s, color .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow, transform;
+}
+
+#tbtns .btn:focus {
+    outline: none;
+    box-shadow: #D6D6E7 0 0 0 2px inset, rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+}
+
+#tbtns .btn:hover {
+    background-color: #FCFCFD;
+    color: #36395A;
+    box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
+    transform: translateY(-2px);
+}
+
+#tbtns .btn:active {
+    box-shadow: #D6D6E7 0 3px 7px inset;
+    transform: translateY(2px);
 }
 
 #corner {
@@ -308,6 +359,28 @@ select {
 [data-theme="dark"] .btn:hover {
     background: #f3f4f6;
     color: #0d0f12;
+}
+
+[data-theme="dark"] #tbtns .btn {
+    background-color: #1f2430;
+    color: #f3f4f6;
+    box-shadow: rgba(0, 0, 0, 0.45) 0 2px 4px, rgba(0, 0, 0, 0.35) 0 7px 13px -3px, #11141c 0 -3px 0 inset;
+}
+
+[data-theme="dark"] #tbtns .btn:focus {
+    box-shadow: #383f52 0 0 0 2px inset, rgba(0, 0, 0, 0.45) 0 2px 4px, rgba(0, 0, 0, 0.35) 0 7px 13px -3px, #11141c 0 -3px 0 inset;
+}
+
+[data-theme="dark"] #tbtns .btn:hover {
+    background-color: #262c3b;
+    color: #f3f4f6;
+    box-shadow: rgba(0, 0, 0, 0.5) 0 4px 8px, rgba(0, 0, 0, 0.4) 0 7px 13px -3px, #11141c 0 -3px 0 inset;
+    transform: translateY(-2px);
+}
+
+[data-theme="dark"] #tbtns .btn:active {
+    box-shadow: #11141c 0 3px 7px inset;
+    transform: translateY(2px);
 }
 
 [data-theme="dark"] #panel {

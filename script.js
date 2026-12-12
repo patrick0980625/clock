@@ -285,13 +285,21 @@ function stepUnit(deltaMs) {
   writeInputs(h, m, s);
 }
 
-function updateClock() {
-  const now = new Date();
+function syncClockDisplay(now = new Date()) {
   const timeStr = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  const periodLabel = getCurrentPeriodLabel(now);
+  const showTimer = Boolean($("#tsw")?.checked);
 
-  if ($("#status")) $("#status").textContent = getCurrentPeriodLabel(now);
+  if ($("#status")) {
+    $("#status").textContent = periodLabel;
+    $("#status").hidden = showTimer;
+  }
   if ($("#clock")) $("#clock").textContent = timeStr;
-  if ($("#nowInTimer")) $("#nowInTimer").textContent = timeStr;
+  if ($("#nowInTimer")) {
+    $("#nowInTimer").textContent = showTimer && periodLabel
+      ? `${timeStr} · ${periodLabel}`
+      : timeStr;
+  }
   if ($("#sub")) {
     $("#sub").textContent = now.toLocaleDateString("zh-Hant-TW", {
       year: "numeric",
@@ -300,7 +308,11 @@ function updateClock() {
       weekday: "short"
     });
   }
+}
 
+function updateClock() {
+  const now = new Date();
+  syncClockDisplay(now);
   checkAutoChime(now);
 }
 
@@ -376,6 +388,7 @@ $("#tsw")?.addEventListener("change", (e) => {
   if ($("#timer")) $("#timer").hidden = !showTimer;
   if (!showTimer) resetTimer();
   $("#bar")?.classList.toggle("act", showTimer || $("#panel")?.classList.contains("open"));
+  syncClockDisplay();
 });
 
 // 設定面板開關
