@@ -133,7 +133,7 @@ class SoundManager {
 
   startAlarmLoop(name: AlarmSoundType) {
     this.stopAlarmLoop();
-    const soundName = name || "beep";
+    const soundName = name || "digital";
 
     // bell2 只播放一次，不進入循環
     if (soundName === "bell2") {

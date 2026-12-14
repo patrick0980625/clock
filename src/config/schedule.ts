@@ -43,7 +43,9 @@ export const PERIOD_RANGES: PeriodRange[] = [
   {start: "15:15", end: "17:05", label: "自習", days: [1, 2, 4]},
   {start: "16:00", end: "17:05", label: "自習", days: [3]},
   {start: "13:15", end: "14:55", label: "國綜模考", days: [5]},
-  {start: "15:15", end: "17:05", label: "國寫模考", days: [5]}
+  {start: "15:15", end: "17:05", label: "國寫模考", days: [5]},
+  {start: "17:05", end: "18:15", label: "晚休", days: [1, 2, 3, 4, 5]},
+  {start: "18:15", end: "21:00", label: "國寫模考", days: [1, 2, 3, 4, 5]},
 ];
 
 export const CHIME_ITEMS: ChimeItem[] = [
