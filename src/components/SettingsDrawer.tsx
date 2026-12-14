@@ -131,8 +131,8 @@ export function SettingsDrawer({
                 }
               }}
             >
-              <option value="beep">嗶嗶聲</option>
               <option value="digital">電子鬧鐘</option>
+              <option value="beep">嗶嗶聲</option>
               <option value="soft">柔和鈴聲</option>
               <option value="bell">上課鐘聲</option>
               <option value="bell2">段考鐘聲</option>
