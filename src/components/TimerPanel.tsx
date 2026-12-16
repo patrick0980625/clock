@@ -60,7 +60,6 @@ export function TimerPanel({visible, alarmSound, onRunningChange}: TimerPanelPro
     if (!visible) {
       resetTimer();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
   useEffect(() => {

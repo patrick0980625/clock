@@ -14,7 +14,6 @@ export interface PeriodRange {
   start: string;
   end: string;
   label: string;
-  /** 生效星期：0 = 週日, 1 = 週一 ... 6 = 週六；未填或空陣列代表每天生效 */
   days?: number[];
 }
 
@@ -28,24 +27,61 @@ export interface ChimeItem {
   label: string;
   enabled: boolean;
   sound: SoundId;
-  /** 生效星期：0 = 週日, 1 = 週一 ... 6 = 週六；未填或空陣列代表每天生效 */
   days?: number[];
   schedules: ScheduleTime[];
 }
 
 export const PERIOD_RANGES: PeriodRange[] = [
+  /* monday */
+  {start: "8:10", end: "9:00", label: "生物", days: [1]},
+  {start: "9:10", end: "10:00", label: "英文", days: [1]},
+  {start: "10:10", end: "11:00", label: "地科", days: [1]},
+  {start: "11:10", end: "11:55", label: "物理", days: [1]},
   {start: "13:15", end: "14:55", label: "數學模考", days: [1]},
-  {start: "14:55", end: "15:15", label: "下課", days: [1, 2, 4, 5]},
+
+  /* tuesday */
+  {start: "8:10", end: "9:00", label: "生物", days: [2]},
+  {start: "9:10", end: "10:00", label: "物理", days: [2]},
+  {start: "10:10", end: "11:00", label: "國文", days: [2]},
+  {start: "11:10", end: "11:55", label: "化學", days: [2]},
+
+  /* wednesday */
+  {start: "8:10", end: "9:00", label: "數學", days: [3]},
+  {start: "9:10", end: "10:00", label: "英文", days: [3]},
   {start: "10:10", end: "11:55", label: "自然模考", days: [3]},
   {start: "13:15", end: "14:00", label: "體育", days: [3]},
   {start: "14:00", end: "16:00", label: "數學模考", days: [3]},
-  {start: "13:15", end: "14:55", label: "自習", days: [2, 4]},
-  {start: "15:15", end: "17:05", label: "自習", days: [1, 2, 4]},
-  {start: "16:00", end: "17:05", label: "自習", days: [3]},
+  {start: "16:00", end: "16:10", label: "下課", days: [3]},
+  {start: "16:10", end: "17:05", label: "自習", days: [3]},
+
+  /* thursday */
+  {start: "8:10", end: "9:00", label: "英文", days: [4]},
+  {start: "9:10", end: "10:00", label: "地科", days: [4]},
+  {start: "10:10", end: "11:00", label: "體育", days: [4]},
+  {start: "11:10", end: "11:55", label: "數學", days: [4]},
+
+  /* friday */
+  {start: "8:10", end: "9:00", label: "數學", days: [5]},
+  {start: "9:10", end: "10:00", label: "化學", days: [5]},
+  {start: "10:10", end: "11:00", label: "英文", days: [5]},
+  {start: "11:10", end: "11:55", label: "英文", days: [5]},
   {start: "13:15", end: "14:55", label: "國綜模考", days: [5]},
   {start: "15:15", end: "17:05", label: "國寫模考", days: [5]},
+
+  /* break */
+  {start: "8:00", end: "8:10", label: "下課", days: [1, 2, 3, 4, 5]},
+  {start: "9:00", end: "9:10", label: "下課", days: [1, 2, 3, 4, 5]},
+  {start: "10:00", end: "10:10", label: "下課", days: [1, 2, 3, 4, 5]},
+  {start: "11:00", end: "11:10", label: "下課", days: [1, 2, 4, 5]},
+  {start: "14:55", end: "15:15", label: "下課", days: [1, 2, 4, 5]},
+
+  /* other */
+  {start: "7:00", end: "8:00", label: "早自習", days: [1, 2, 3, 4, 5]},
+  {start: "11:55", end: "13:15", label: "午休", days: [1, 2, 3, 4, 5]},
+  {start: "13:15", end: "14:55", label: "自習", days: [2, 4]},
+  {start: "15:15", end: "17:05", label: "自習", days: [1, 2, 4]},
   {start: "17:05", end: "18:15", label: "晚休", days: [1, 2, 3, 4, 5]},
-  {start: "18:15", end: "21:00", label: "國寫模考", days: [1, 2, 3, 4, 5]},
+  {start: "18:15", end: "21:00", label: "晚自習", days: [1, 2, 3, 4, 5]},
 ];
 
 export const CHIME_ITEMS: ChimeItem[] = [
@@ -68,7 +104,7 @@ export const CHIME_ITEMS: ChimeItem[] = [
   {
     id: "c3",
     label: "15:13",
-    enabled: true,
+    enabled: false,
     sound: "preparation",
     days: [1, 2, 4, 5],
     schedules: [{hour: 15, minute: 13}],
