@@ -17,10 +17,6 @@ class SoundManager {
     this.effectAudio.volume = this.volume;
   }
 
-  getVolume(): number {
-    return this.volume;
-  }
-
   setCustomFile(file: File | undefined) {
     if (!file) return;
     if (this.customUrl) {
@@ -135,7 +131,6 @@ class SoundManager {
     this.stopAlarmLoop();
     const soundName = name || "digital";
 
-    // bell2 只播放一次，不進入循環
     if (soundName === "bell2") {
       this.play("bell2");
       return;

@@ -18,7 +18,7 @@ export function App() {
       schedules: [...item.schedules],
     }))
   );
-  const [alarmSound, setAlarmSound] = useState<AlarmSoundType>("beep");
+  const [alarmSound, setAlarmSound] = useState<AlarmSoundType>("digital");
   const [volume, setVolume] = useState(0.7);
 
   const lastChimeKeyRef = useRef("");
