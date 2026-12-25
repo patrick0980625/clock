@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {type AlarmSoundType, soundManager} from "../utils/sound";
 
 interface TimerPanelProps {
@@ -48,19 +48,22 @@ export function TimerPanel({visible, alarmSound, onRunningChange}: TimerPanelPro
     setIsRunning(false);
   };
 
-  const resetTimer = () => {
-    stopIntervalOnly();
+  const resetTimer = useCallback(() => {
+    setIsRunning(false);
     soundManager.stopAlarmLoop();
     remainMsRef.current = 0;
     setRemainMs(0);
     setIsSettingMode(true);
-  };
+  }, []);
 
   useEffect(() => {
     if (!visible) {
       resetTimer();
     }
-  }, [visible]);
+    return () => {
+      soundManager.stopAlarmLoop();
+    };
+  }, [visible, resetTimer]);
 
   useEffect(() => {
     if (!isRunning) return;
@@ -206,7 +209,7 @@ export function TimerPanel({visible, alarmSound, onRunningChange}: TimerPanelPro
         </div>
       )}
 
-      <div className="flex gap-[14px] max-w-full">
+      <div className="flex gap-3.5 max-w-full">
         <button type="button" className={TIMER_BTN_CLASS} onClick={handleStartOrPause}>
           {isRunning ? "暫停" : "開始"}
         </button>

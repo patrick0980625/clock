@@ -125,6 +125,11 @@ class SoundManager {
     this.bellAudio.currentTime = 0;
     this.effectAudio.pause();
     this.effectAudio.currentTime = 0;
+
+    if (this.audioCtx) {
+      void this.audioCtx.close().catch(() => {});
+      this.audioCtx = null;
+    }
   }
 
   startAlarmLoop(name: AlarmSoundType) {
