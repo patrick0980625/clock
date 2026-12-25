@@ -21,7 +21,7 @@ export function App() {
   const [alarmSound, setAlarmSound] = useState<AlarmSoundType>("digital");
   const [volume, setVolume] = useState(0.7);
 
-  const lastChimeKeyRef = useRef("");
+  const triggeredChimeKeysRef = useRef<Set<string>>(new Set());
   const chimesRef = useRef(chimes);
   chimesRef.current = chimes;
 
@@ -38,35 +38,58 @@ export function App() {
   }, [darkMode]);
 
   useEffect(() => {
-    const tick = () => {
+    let timerId: number | null = null;
+    let cancelled = false;
+
+    const runTick = () => {
+      if (cancelled) return;
+
       const current = new Date();
       setNow(current);
 
-      if (timerVisible && isTimerRunning && !keepChimeWhenTimer) return;
-      if (current.getSeconds() !== 0) return;
+      const canChime = !(timerVisible && isTimerRunning && !keepChimeWhenTimer);
+      if (canChime) {
+        const curDay = current.getDay();
+        const curMin = current.getHours() * 60 + current.getMinutes();
+        const dateKey = `${current.getFullYear()}-${current.getMonth() + 1}-${current.getDate()}`;
 
-      const curDay = current.getDay();
-      const curHour = current.getHours();
-      const curMinute = current.getMinutes();
-      const key = `${current.getFullYear()}-${current.getMonth()}-${current.getDate()}-${curHour}-${curMinute}`;
-      if (key === lastChimeKeyRef.current) return;
+        // 清理非今天的紀錄，避免 Set 一直累積
+        for (const k of triggeredChimeKeysRef.current) {
+          if (!k.startsWith(`${dateKey}|`)) {
+            triggeredChimeKeysRef.current.delete(k);
+          }
+        }
 
-      const matched = chimesRef.current.find(
-        (item) =>
-          item.enabled &&
-          isChimeActiveOnDay(item, curDay) &&
-          item.schedules.some((s) => s.hour === curHour && s.minute === curMinute)
-      );
+        const matched = chimesRef.current.find((item) => {
+          if (!item.enabled || !isChimeActiveOnDay(item, curDay)) return false;
+          return item.schedules.some((s) => {
+            const targetMin = s.hour * 60 + s.minute;
+            const chimeKey = `${dateKey}|${item.id}|${s.hour}:${s.minute}`;
+            if (curMin >= targetMin && !triggeredChimeKeysRef.current.has(chimeKey)) {
+              triggeredChimeKeysRef.current.add(chimeKey);
+              return true;
+            }
+            return false;
+          });
+        });
 
-      if (matched) {
-        lastChimeKeyRef.current = key;
-        soundManager.play(matched.sound);
+        if (matched) {
+          soundManager.play(matched.sound);
+        }
       }
+
+      const delay = Math.max(50, 1000 - (Date.now() % 1000) + 15);
+      timerId = window.setTimeout(runTick, delay);
     };
 
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
+    runTick();
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+    };
   }, [timerVisible, isTimerRunning, keepChimeWhenTimer]);
 
   const handleToggleChime = (id: string, enabled: boolean) => {

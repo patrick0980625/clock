@@ -38,12 +38,18 @@ export const PERIOD_RANGES: PeriodRange[] = [
   {start: "10:10", end: "11:00", label: "地科", days: [1]},
   {start: "11:10", end: "11:55", label: "物理", days: [1]},
   {start: "13:15", end: "14:55", label: "數學模考", days: [1]},
+  {start: "15:15", end: "16:00", label: "自習（化學）", days: [1]},
+  {start: "16:00", end: "16:15", label: "自習", days: [1]},
+  {start: "16:15", end: "17:05", label: "自習（數學）", days: [1]},
 
   /* tuesday */
   {start: "8:10", end: "9:00", label: "生物", days: [2]},
   {start: "9:10", end: "10:00", label: "物理", days: [2]},
   {start: "10:10", end: "11:00", label: "國文", days: [2]},
   {start: "11:10", end: "11:55", label: "化學", days: [2]},
+  {start: "15:15", end: "16:00", label: "自習（生物）", days: [2]},
+  {start: "16:00", end: "16:15", label: "自習", days: [2]},
+  {start: "16:15", end: "17:05", label: "自習（英文）", days: [2]},
 
   /* wednesday */
   {start: "8:10", end: "9:00", label: "數學", days: [3]},
@@ -51,14 +57,18 @@ export const PERIOD_RANGES: PeriodRange[] = [
   {start: "10:10", end: "11:55", label: "自然模考", days: [3]},
   {start: "13:15", end: "14:00", label: "體育", days: [3]},
   {start: "14:00", end: "16:00", label: "數學模考", days: [3]},
-  {start: "16:00", end: "16:10", label: "下課", days: [3]},
-  {start: "16:10", end: "17:05", label: "自習", days: [3]},
+  {start: "16:00", end: "17:05", label: "自習", days: [3]},
 
   /* thursday */
   {start: "8:10", end: "9:00", label: "英文", days: [4]},
   {start: "9:10", end: "10:00", label: "地科", days: [4]},
   {start: "10:10", end: "11:00", label: "體育", days: [4]},
   {start: "11:10", end: "11:55", label: "數學", days: [4]},
+  {start: "13:15", end: "14:00", label: "自習（生物）", days: [4]},
+  {start: "14:10", end: "14:55", label: "自習", days: [4]},
+  {start: "15:15", end: "16:00", label: "自習（物理）", days: [4]},
+  {start: "16:00", end: "16:15", label: "自習", days: [4]},
+  {start: "16:15", end: "17:05", label: "自習（化學）", days: [4]},
 
   /* friday */
   {start: "8:10", end: "9:00", label: "數學", days: [5]},
@@ -78,8 +88,6 @@ export const PERIOD_RANGES: PeriodRange[] = [
   /* other */
   {start: "7:00", end: "8:00", label: "早自習", days: [1, 2, 3, 4, 5]},
   {start: "11:55", end: "13:15", label: "午休", days: [1, 2, 3, 4, 5]},
-  {start: "13:15", end: "14:55", label: "自習", days: [2, 4]},
-  {start: "15:15", end: "17:05", label: "自習", days: [1, 2, 4]},
   {start: "17:05", end: "18:15", label: "晚休", days: [1, 2, 3, 4, 5]},
   {start: "18:15", end: "21:00", label: "晚自習", days: [1, 2, 3, 4, 5]},
 ];

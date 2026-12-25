@@ -1,4 +1,4 @@
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import type {ChimeItem} from "../config/schedule";
 import {type AlarmSoundType, soundManager} from "../utils/sound";
 
@@ -33,24 +33,106 @@ export function SettingsDrawer({
                                }: SettingsDrawerProps) {
   const [panelOpen, setPanelOpen] = useState(false);
   const [chimesOpen, setChimesOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!panelOpen) return;
+
+    const handleOutsideClick = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && containerRef.current && !containerRef.current.contains(target)) {
+        setPanelOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, [panelOpen]);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    if (!isFullscreen) {
+      root.classList.remove("cursor-none");
+      return;
+    }
+
+    let hideTimerId: number | null = null;
+
+    const scheduleHideCursor = () => {
+      if (hideTimerId !== null) {
+        window.clearTimeout(hideTimerId);
+      }
+      hideTimerId = window.setTimeout(() => {
+        root.classList.add("cursor-none");
+      }, 3000);
+    };
+
+    const handleMouseMove = () => {
+      root.classList.remove("cursor-none");
+      scheduleHideCursor();
+    };
+
+    scheduleHideCursor();
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      if (hideTimerId !== null) {
+        window.clearTimeout(hideTimerId);
+      }
+      window.removeEventListener("mousemove", handleMouseMove);
+      root.classList.remove("cursor-none");
+    };
+  }, [isFullscreen]);
+
+  const handleToggleFullscreen = async (checked: boolean) => {
+    try {
+      if (checked) {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        }
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.warn("切換全螢幕失敗：", err);
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    }
+  };
 
   const switchClass =
     "appearance-none w-[30px] h-[17px] rounded-[9px] border border-black dark:border-[#f3f4f6] bg-white dark:bg-[#161920] checked:bg-black dark:checked:bg-[#f3f4f6] relative cursor-pointer m-0 flex-none transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-[11px] after:h-[11px] after:rounded-full after:bg-black dark:after:bg-[#f3f4f6] after:transition-transform after:duration-150 checked:after:translate-x-[13px] checked:after:bg-white dark:checked:after:bg-[#0d0f12]";
 
   const smallBtnClass =
-    "font-inherit text-[13px] text-black dark:text-[#f3f4f6] bg-white dark:bg-[#161920] border border-black dark:border-[#f3f4f6] rounded px-3 py-[3px] cursor-pointer hover:bg-black hover:text-white dark:hover:bg-[#f3f4f6] dark:hover:text-[#0d0f12] active:scale-[0.98] transition-[background-color,color,border-color,transform] duration-150";
+    "font-inherit text-[13px] whitespace-nowrap shrink-0 text-black dark:text-[#f3f4f6] bg-white dark:bg-[#161920] border border-black dark:border-[#f3f4f6] rounded px-2 py-0.75 cursor-pointer hover:bg-black hover:text-white dark:hover:bg-[#f3f4f6] dark:hover:text-[#0d0f12] active:scale-[0.98] transition-[background-color,color,border-color,transform] duration-150";
 
   return (
     <div
-      className="fixed right-3 bottom-[calc(12px+env(safe-area-inset-bottom,0px))] flex flex-col items-end gap-2 z-20">
+      ref={containerRef}
+      className="fixed right-3 bottom-[calc(12px+env(safe-area-inset-bottom,0px))] flex flex-col items-end gap-2 z-20"
+    >
       <div
         className={`${
           panelOpen ? "flex" : "hidden"
-        } flex-col gap-[10px] w-[250px] max-h-[calc(100vh-90px)] overflow-auto box-border p-3 bg-white dark:bg-[#161920] border border-[#ddd] dark:border-[#2a2f3a] rounded-lg text-[13px]`}
+        } flex-col gap-2.5 w-72 max-h-[calc(100vh-90px)] overflow-auto box-border p-3 bg-white dark:bg-[#161920] border border-[#ddd] dark:border-[#2a2f3a] rounded-lg text-[13px]`}
       >
-        <div className="flex items-center justify-between gap-[10px]">
-          <span>音量</span>
+        <div className="flex items-center justify-between gap-2.5">
+          <span className="whitespace-nowrap shrink-0">音量</span>
           <input
             type="range"
             min={0}
@@ -63,11 +145,16 @@ export function SettingsDrawer({
           />
         </div>
 
-        <div className="flex items-center justify-between gap-[10px]">
-          <span>鐘聲測試</span>
-          <button type="button" className={smallBtnClass} onClick={() => soundManager.play("bell")}>
-            播放
-          </button>
+        <div className="flex items-center justify-between gap-2.5">
+          <span className="whitespace-nowrap shrink-0">鐘聲測試</span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button type="button" className={smallBtnClass} onClick={() => soundManager.play("bell")}>
+              播放
+            </button>
+            <button type="button" className={smallBtnClass} onClick={() => soundManager.stopAlarmLoop()}>
+              停止
+            </button>
+          </div>
         </div>
 
         <hr className="w-full border-0 border-t border-[#ddd] dark:border-[#2a2f3a] m-0"/>
@@ -105,7 +192,7 @@ export function SettingsDrawer({
 
         <hr className="w-full border-0 border-t border-[#ddd] dark:border-[#2a2f3a] m-0"/>
 
-        <label className="flex items-center justify-between gap-[10px] cursor-pointer">
+        <label className="flex items-center justify-between gap-2.5 cursor-pointer">
           <span>計時時仍響鐘</span>
           <input
             type="checkbox"
@@ -115,13 +202,13 @@ export function SettingsDrawer({
           />
         </label>
 
-        <div className="flex items-center justify-between gap-[10px]">
-          <span>計時鈴聲</span>
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="whitespace-nowrap shrink-0">計時鈴聲</span>
+          <div className="flex items-center gap-1 shrink-0">
             <select
               value={alarmSound}
               aria-label="計時鈴聲"
-              className="font-inherit text-black dark:text-[#f3f4f6] bg-white dark:bg-[#161920] border border-black dark:border-[#f3f4f6] rounded px-1 py-0.5 max-w-[110px]"
+              className="font-inherit text-black dark:text-[#f3f4f6] bg-white dark:bg-[#161920] border border-black dark:border-[#f3f4f6] rounded px-1 py-0.5 w-20"
               onChange={(e) => {
                 const val = e.target.value as AlarmSoundType;
                 if (val === "custom") {
@@ -146,6 +233,13 @@ export function SettingsDrawer({
             >
               試聽
             </button>
+            <button
+              type="button"
+              className={smallBtnClass}
+              onClick={() => soundManager.stopAlarmLoop()}
+            >
+              停止
+            </button>
           </div>
           <input
             ref={fileInputRef}
@@ -163,13 +257,23 @@ export function SettingsDrawer({
 
         <hr className="w-full border-0 border-t border-[#ddd] dark:border-[#2a2f3a] m-0"/>
 
-        <label className="flex items-center justify-between gap-[10px] cursor-pointer">
+        <label className="flex items-center justify-between gap-2.5 cursor-pointer">
           <span>黑暗模式</span>
           <input
             type="checkbox"
             className={switchClass}
             checked={darkMode}
             onChange={(e) => onToggleDarkMode(e.target.checked)}
+          />
+        </label>
+
+        <label className="flex items-center justify-between gap-2.5 cursor-pointer">
+          <span>全螢幕</span>
+          <input
+            type="checkbox"
+            className={switchClass}
+            checked={isFullscreen}
+            onChange={(e) => void handleToggleFullscreen(e.target.checked)}
           />
         </label>
       </div>
@@ -197,7 +301,7 @@ export function SettingsDrawer({
           onClick={() => setPanelOpen((prev) => !prev)}
         >
           <svg
-            className="w-[22px] h-[22px] block"
+            className="w-5.5 h-5.5 block"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
