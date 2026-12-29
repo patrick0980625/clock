@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# 時鐘 + 計時器
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## 用途
 
-Currently, two official plugins are available:
+- 在自習時顯示時間
+- 根據課表顯示當前的課程
+- 在設定的時間響起鐘聲
+- 在進行考試的時候使用倒數計時器
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 功能
 
-## React Compiler
+- 時間顯示大屏
+- 倒數計時器
+- 日期及課表顯示
+- 學測倒數計日
+- 下課鐘音效播放及各個音效測試
+- 黑暗模式
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 音效列表
 
-## Expanding the Oxlint configuration
+- 電子音效
+- 嗶嗶聲
+- 柔和音效
+- 下課鐘聲
+- 段考鐘聲
+- 預備鐘聲
+- 可自行上傳音效
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## 專案架構
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+此專案使用react搭配tailwindcss，以gemini協助實作
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 其他
+
+若有建議加入之功能，可fork更改，或是跟我聯絡
+
+此專案可使用gitpage開啟，但請注意課表需自行fork後更改，因為是寫在程式碼內的。之後也會嘗試加入可自行設定課表時段的功能。
+
+感謝 L42749 提供的初始版本

@@ -47,6 +47,7 @@ export const PERIOD_RANGES: PeriodRange[] = [
   {start: "9:10", end: "10:00", label: "物理", days: [2]},
   {start: "10:10", end: "11:00", label: "國文", days: [2]},
   {start: "11:10", end: "11:55", label: "化學", days: [2]},
+  {start: "13:15", end: "15:15", label: "自習", days: [2]},
   {start: "15:15", end: "16:00", label: "自習（生物）", days: [2]},
   {start: "16:00", end: "16:15", label: "自習", days: [2]},
   {start: "16:15", end: "17:05", label: "自習（英文）", days: [2]},
